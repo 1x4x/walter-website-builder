@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walter • Website builder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#eee;font:14px 'Segoe UI',sans-serif;color-scheme:dark}
+header,nav,.row{display:flex;align-items:center;gap:8px}header,nav,aside{background:#191a1e;border:1px solid #2b2c31}header{height:64px;padding:0 20px}
+strong{font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#af98ff;font:bold italic 26px Arial}
+button,input,textarea,select{font:inherit;color:inherit;background:#24252b;border:1px solid #37383f;border-radius:7px;padding:9px 12px;min-width:0}
+button,select{cursor:pointer}button:hover,.active{background:#362e50;border-color:#9678ff;color:#d4c6ff}button:disabled{opacity:.35;cursor:default}
+.primary{background:#af97ff;color:#171123;font-weight:600}small{margin-left:auto;color:#aaa}
+main{display:grid;grid-template-columns:220px 1fr 250px;height:calc(100dvh - 64px)}
+aside{padding:18px;overflow:auto}h3{margin:4px 0 16px;font-size:15px}hr{border:0;border-bottom:1px solid #323339;margin:24px 0}
+#tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}#tools b{display:block;font:22px Georgia;margin-bottom:6px;color:#c2b1ff}
+#layers button{width:100%;text-align:left;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+section{min-width:0;display:flex;flex-direction:column;background:radial-gradient(#2c2d33 1px,transparent 1px) 0 0/16px 16px}
+nav{justify-content:center;padding:8px}nav button{padding:6px 12px;font-size:13px}
+iframe{margin:28px auto;width:calc(100% - 48px);flex:1;border:0;border-radius:9px;background:#151515;max-width:100%}
+label{display:block;color:#b9bac3;font-size:13px;margin:15px 0}label>*{display:block;margin-top:8px;width:100%;color:white}textarea{resize:vertical;height:105px}input[type=color]{height:42px;padding:4px}#remove{color:#ffa5a5;margin-left:auto}
+select{max-width:180px}main.full{grid-template-columns:1fr}.full aside{display:none}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}section{grid-row:1;height:65vh}header{flex-wrap:wrap;height:auto;padding:10px}iframe{margin:12px auto;width:96%}#tools{grid-template-columns:repeat(5,1fr)}button{padding:8px}strong{margin:0}}
+</style>
+<header><i>W</i><strong>Walter</strong><select id="projects" aria-label="Projects"></select><button id="create">+ New</button><small id="status"></small><button id="save">Save</button><button class="primary" id="download">↓ Export HTML</button></header>
+<main><aside><h3>Add block</h3><div id="tools"></div><hr><h3>Layers</h3><div id="layers"></div></aside>
+<section><nav><button id="desktop" class="active">▭ Desktop</button><button id="mobile">▯ Mobile</button><button id="preview">Preview</button></nav>
+<iframe sandbox title="Website preview"></iframe></section>
+<aside><h3>Site settings</h3><label>Site name<input id="name"></label><label>Accent color<input type="color" id="color"></label><hr>
+<div id="editor"><h3 id="type"></h3><div class="row"><button id="up" title="Move up">↑</button><button id="down" title="Move down">↓</button><button id="remove">Remove</button></div>
+<label><span id="caption"></span><textarea id="content"></textarea></label><label id="extra"><span></span><textarea id="detail"></textarea></label></div></aside></main>
+<script src="app.js"></script></html>
